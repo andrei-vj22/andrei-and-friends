@@ -16,6 +16,7 @@ To continue the project, see the README for where to add features.
 """
 
 import requests
+import socket
 
 # ---------------------------------------------------------------------------
 # API endpoints
@@ -67,6 +68,22 @@ def get_ip_information(ip):
     except requests.RequestException:
         return None
 
+def get_domain_ip(domain):
+    """Resolve a domain name into an IPv4 address."""
+
+    try:
+        results = socket.getaddrinfo(domain, None)
+
+        for result in results:
+            ip = result[4][0]
+
+            if ":" not in ip:
+                return ip
+
+        return None
+
+    except socket.gaierror:
+        return None
 
 def display_information(ip, version):
     """Display information for an IP address.
@@ -105,22 +122,53 @@ def display_information(ip, version):
 
 
 def main():
-    """Run the program: fetch both public IPs and print one report each."""
+    """Run the IP Address Information Tool."""
+
     print("====================================")
     print("       IP ADDRESS INFORMATION")
     print("====================================")
 
-    # Fetch both addresses first; either may be None
-    ipv4 = get_ip(IPV4_API)
-    ipv6 = get_ip(IPV6_API)
+    print("[1] Get Public IP Information")
+    print("[2] Search Using Domain Name")
+    print("[3] Exit")
 
-    display_information(ipv4, "IPv4")
-    display_information(ipv6, "IPv6")
+    choice = input("\nEnter your choice: ")
+
+    # OPTION 1: Original IPv4 and IPv6 functionality
+    if choice == "1":
+
+        ipv4 = get_ip(IPV4_API)
+        ipv6 = get_ip(IPV6_API)
+
+        display_information(ipv4, "IPv4")
+        display_information(ipv6, "IPv6")
+
+    # OPTION 2: New domain lookup functionality
+    elif choice == "2":
+
+        domain = input("Enter domain name: ").strip()
+
+        ip = get_domain_ip(domain)
+
+        if ip:
+            print(f"\nDomain: {domain}")
+            print(f"Resolved IP Address: {ip}")
+
+            display_information(ip, "Domain")
+
+        else:
+            print("Unable to resolve domain.")
+
+    # OPTION 3: Exit
+    elif choice == "3":
+        print("Exiting application.")
+
+    else:
+        print("Invalid choice.")
 
     print("\n====================================")
     print("          END OF REPORT")
     print("====================================")
-
 
 # Only run main() when executed directly (python main.py),
 # not when imported by another module or by tests.
