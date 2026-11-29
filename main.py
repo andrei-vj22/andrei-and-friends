@@ -18,6 +18,7 @@ To continue the project, see the README for where to add features.
 import requests
 import socket
 
+#testing
 # ---------------------------------------------------------------------------
 # API endpoints
 # To switch providers, change these constants (and the field names read in
