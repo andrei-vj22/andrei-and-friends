@@ -18,7 +18,7 @@ To continue the project, see the README for where to add features.
 import requests
 import socket
 
-# ---------------------------------------------------------------------------
+# hi ---------------------------------------------------------------------------
 # API endpoints
 # To switch providers, change these constants (and the field names read in
 # display_information if the new API uses different JSON keys).
